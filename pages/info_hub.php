@@ -4,6 +4,7 @@
  *
  * Displays key platform information in English and Hindi using config/lang.php.
  */
+$pageTitle = 'Multi-Language Info';
 require_once __DIR__ . '/../includes/header.php';
 ?>
 

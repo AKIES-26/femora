@@ -217,6 +217,12 @@ require_once __DIR__ . '/../includes/header.php';
                         <i class="bi bi-eye"></i> Public Page
                     </a>
                 <?php endif; ?>
+                <a href="<?= e(base_url('pages/catalogue.php?id=' . (int) $business['id'])) ?>" class="btn btn-outline-femora btn-sm">
+                    <i class="bi bi-journal-richtext"></i> Digital Catalogue
+                </a>
+                <a href="<?= e(base_url('pages/business_manager.php')) ?>" class="btn btn-femora btn-sm">
+                    <i class="bi bi-kanban"></i> Business Manager
+                </a>
                 <span class="badge align-self-center fs-6 <?= $business['status'] === 'approved' ? 'bg-success' : ($business['status'] === 'rejected' ? 'bg-danger' : 'bg-warning text-dark') ?>">
                     Status: <?= e(ucfirst($business['status'])) ?>
                 </span>

@@ -5,6 +5,7 @@
  * Rule-based matcher that queries `business_ideas` based on
  * interest area, skill, approximate budget, and home-based preference.
  */
+$pageTitle = 'Business Idea Suggester';
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../includes/header.php';
 
@@ -62,8 +63,6 @@ if ($submitted) {
     // Show all ideas initially so visitors can explore right away
     $ideas = $pdo->query('SELECT * FROM business_ideas ORDER BY min_budget ASC')->fetchAll();
 }
-
-$pageTitle = 'Business Idea Suggester';
 ?>
 
 <section class="container my-4 my-md-5">

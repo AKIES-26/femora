@@ -6,11 +6,12 @@
  * and all available products/services.
  */
 require_once __DIR__ . '/../config/db.php';
-require_once __DIR__ . '/../includes/helpers.php';
+require_once __DIR__ . '/../config/auth.php';
 
 $businessId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 $business   = null;
 $products   = [];
+$enquiryErr = '';
 
 if ($businessId) {
     $stmt = $pdo->prepare("
@@ -25,6 +26,41 @@ if ($businessId) {
     $business = $stmt->fetch();
 
     if ($business) {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'send_enquiry') {
+            if (!verify_csrf()) {
+                $enquiryErr = 'Invalid form session.';
+            } else {
+                $custName    = trim($_POST['customer_name'] ?? '');
+                $custContact = trim($_POST['customer_contact'] ?? '');
+                $prodId      = (int) ($_POST['product_id'] ?? 0);
+                $qty         = max(1, (int) ($_POST['quantity'] ?? 1));
+                $recType     = ($_POST['record_type'] ?? 'enquiry') === 'order' ? 'order' : 'enquiry';
+                $notes       = trim($_POST['notes'] ?? '');
+
+                if ($custName === '' || $custContact === '') {
+                    $enquiryErr = 'Please enter your name and phone or email.';
+                } else {
+                    $ins = $pdo->prepare("
+                        INSERT INTO orders_enquiries (business_id, product_id, customer_user_id, customer_name, customer_contact, quantity, record_type, status, notes)
+                        VALUES (:bid, :pid, :cuid, :cname, :ccontact, :qty, :rtype, 'new', :notes)
+                    ");
+                    $ins->execute([
+                        ':bid'      => $businessId,
+                        ':pid'      => $prodId > 0 ? $prodId : null,
+                        ':cuid'     => is_logged_in() ? current_user_id() : null,
+                        ':cname'    => $custName,
+                        ':ccontact' => $custContact,
+                        ':qty'      => $qty,
+                        ':rtype'    => $recType,
+                        ':notes'    => $notes !== '' ? $notes : null,
+                    ]);
+                    set_flash('success', 'Your ' . $recType . ' has been sent to ' . $business['business_name'] . '!');
+                    header('Location: ' . base_url('pages/business.php?id=' . $businessId));
+                    exit;
+                }
+            }
+        }
+
         $prodStmt = $pdo->prepare("
             SELECT *
             FROM products
@@ -196,6 +232,61 @@ require_once __DIR__ . '/../includes/header.php';
                     <?php endforeach; ?>
                 </div>
             <?php endif; ?>
+        </div>
+
+        <!-- Send Enquiry / Place Order Form -->
+        <div class="card femora-card p-4 p-md-5 mt-5">
+            <h2 class="h4 fw-bold mb-2">Send an Enquiry or Order Request</h2>
+            <p class="text-muted small mb-3">
+                Your request goes straight to the entrepreneur's Smart Business Manager. Registered customers earn loyalty points when orders are completed!
+            </p>
+            <?php if ($enquiryErr !== ''): ?>
+                <div class="alert alert-danger"><?= e($enquiryErr) ?></div>
+            <?php endif; ?>
+            <form method="POST" action="<?= e(base_url('pages/business.php?id=' . (int) $business['id'])) ?>" class="row g-3 needs-validation" novalidate>
+                <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+                <input type="hidden" name="action" value="send_enquiry">
+
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Your Name *</label>
+                    <input type="text" name="customer_name" class="form-control"
+                           value="<?= e(current_user_name()) ?>" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Phone or Email *</label>
+                    <input type="text" name="customer_contact" class="form-control"
+                           value="<?= e($_SESSION['user_email'] ?? '') ?>" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Request Type</label>
+                    <select name="record_type" class="form-select">
+                        <option value="enquiry">Product Enquiry</option>
+                        <option value="order">Place Order</option>
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label small fw-semibold">Product (Optional)</label>
+                    <select name="product_id" class="form-select">
+                        <option value="">General Enquiry</option>
+                        <?php foreach ($products as $prod): ?>
+                            <option value="<?= (int) $prod['id'] ?>">
+                                <?= e($prod['product_name']) ?> (<?= e(format_price($prod['price'])) ?>)
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-semibold">Quantity</label>
+                    <input type="number" min="1" name="quantity" value="1" class="form-control">
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label small fw-semibold">Notes / Customization</label>
+                    <input type="text" name="notes" class="form-control" placeholder="Date needed, flavor, size...">
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-femora">Submit Request</button>
+                </div>
+            </form>
         </div>
     <?php endif; ?>
 </section>

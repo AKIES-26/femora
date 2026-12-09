@@ -25,30 +25,44 @@ $userName    = $_SESSION['user_name'] ?? '';
                     <a class="nav-link <?= $currentFile === 'index.php' ? 'active fw-semibold' : '' ?>"
                        href="<?= e(base_url('index.php')) ?>"><?= e(t('nav_home')) ?></a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link <?= in_array($currentFile, ['directory.php', 'business.php', 'catalogue.php'], true) ? 'active fw-semibold' : '' ?>"
-                       href="<?= e(base_url('pages/directory.php')) ?>"><?= e(t('nav_directory')) ?></a>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle <?= in_array($currentFile, ['directory.php', 'business.php', 'catalogue.php', 'mom_home_entrepreneurs.php', 'suppliers.php'], true) ? 'active fw-semibold' : '' ?>"
+                       href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <?= e(t('nav_directory')) ?>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="<?= e(base_url('pages/directory.php')) ?>">All Businesses Directory</a></li>
+                        <li><a class="dropdown-item" href="<?= e(base_url('pages/mom_home_entrepreneurs.php')) ?>">Mom &amp; Home-Based Entrepreneurs</a></li>
+                        <li><a class="dropdown-item" href="<?= e(base_url('pages/suppliers.php')) ?>">Women Supplier Finder</a></li>
+                        <li><a class="dropdown-item" href="<?= e(base_url('pages/catalogue.php')) ?>">Digital Catalogues</a></li>
+                    </ul>
                 </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle <?= in_array($currentFile, ['idea_suggester.php', 'challenge.php', 'info_hub.php'], true) ? 'active fw-semibold' : '' ?>"
+                    <a class="nav-link dropdown-toggle <?= in_array($currentFile, ['idea_suggester.php', 'challenge.php', 'marketing_assistant.php', 'business_manager.php', 'opportunities.php', 'info_hub.php'], true) ? 'active fw-semibold' : '' ?>"
                        href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <?= e(t('nav_tools')) ?>
                     </a>
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="<?= e(base_url('pages/idea_suggester.php')) ?>">Business Idea Suggester</a></li>
                         <li><a class="dropdown-item" href="<?= e(base_url('pages/challenge.php')) ?>">30-Day Business Challenge</a></li>
-                        <li><a class="dropdown-item" href="<?= e(base_url('pages/catalogue.php')) ?>">Digital Catalogues</a></li>
+                        <li><a class="dropdown-item" href="<?= e(base_url('pages/marketing_assistant.php')) ?>">Marketing Assistant</a></li>
+                        <li><a class="dropdown-item" href="<?= e(base_url('pages/business_manager.php')) ?>">Smart Business Manager</a></li>
+                        <li><a class="dropdown-item" href="<?= e(base_url('pages/opportunities.php')) ?>">Opportunity Alerts</a></li>
+                        <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item" href="<?= e(base_url('pages/info_hub.php')) ?>">Multi-Language Info (EN/HI)</a></li>
                     </ul>
                 </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle <?= in_array($currentFile, ['collaborations.php', 'customer_requests.php'], true) ? 'active fw-semibold' : '' ?>"
+                    <a class="nav-link dropdown-toggle <?= in_array($currentFile, ['collaborations.php', 'customer_requests.php', 'funding.php', 'rewards.php', 'stories.php'], true) ? 'active fw-semibold' : '' ?>"
                        href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <?= e(t('nav_community')) ?>
                     </a>
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="<?= e(base_url('pages/collaborations.php')) ?>">Collaboration Corner</a></li>
                         <li><a class="dropdown-item" href="<?= e(base_url('pages/customer_requests.php')) ?>">Customer Request Board</a></li>
+                        <li><a class="dropdown-item" href="<?= e(base_url('pages/funding.php')) ?>">Funding &amp; Support Board</a></li>
+                        <li><a class="dropdown-item" href="<?= e(base_url('pages/rewards.php')) ?>">Repeat Customer Rewards</a></li>
+                        <li><a class="dropdown-item" href="<?= e(base_url('pages/stories.php')) ?>">My First Business Story</a></li>
                     </ul>
                 </li>
                 <li class="nav-item">
