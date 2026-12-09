@@ -1,0 +1,199 @@
+<?php
+/**
+ * FEMORA - Business Detail Page (pages/business.php)
+ *
+ * Shows a single approved business profile, its contact details,
+ * and all available products/services.
+ */
+require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/../includes/helpers.php';
+
+$businessId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+$business   = null;
+$products   = [];
+
+if ($businessId) {
+    $stmt = $pdo->prepare("
+        SELECT b.*, c.name AS category_name, u.full_name AS owner_name
+        FROM businesses b
+        JOIN categories c ON b.category_id = c.id
+        JOIN users u ON b.user_id = u.id
+        WHERE b.id = :id AND b.status = 'approved'
+        LIMIT 1
+    ");
+    $stmt->execute([':id' => $businessId]);
+    $business = $stmt->fetch();
+
+    if ($business) {
+        $prodStmt = $pdo->prepare("
+            SELECT *
+            FROM products
+            WHERE business_id = :business_id AND is_available = 1
+            ORDER BY id DESC
+        ");
+        $prodStmt->execute([':business_id' => $businessId]);
+        $products = $prodStmt->fetchAll();
+    }
+}
+
+$pageTitle = $business ? $business['business_name'] : 'Business Not Found';
+require_once __DIR__ . '/../includes/header.php';
+?>
+
+<section class="container my-4 my-md-5">
+    <div class="mb-3">
+        <a href="<?= e(base_url('pages/directory.php')) ?>" class="btn btn-sm btn-outline-femora">
+            <i class="bi bi-arrow-left"></i> Back to Directory
+        </a>
+    </div>
+
+    <?php if (!$business): ?>
+        <div class="card femora-card p-5 text-center">
+            <h1 class="h4 fw-bold mb-2">Business Not Found</h1>
+            <p class="text-muted mb-3">
+                This business listing may not exist or is awaiting admin approval.
+            </p>
+            <div>
+                <a href="<?= e(base_url('pages/directory.php')) ?>" class="btn btn-femora">Browse Directory</a>
+            </div>
+        </div>
+    <?php else: ?>
+        <!-- Business Header & Profile -->
+        <div class="row g-4 mb-5">
+            <div class="col-lg-8">
+                <div class="card femora-card p-4 p-md-5 h-100">
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge rounded-pill badge-femora-soft">
+                            <?= e($business['category_name']) ?>
+                        </span>
+                        <?php if ((int) $business['is_home_based'] === 1): ?>
+                            <span class="badge rounded-pill badge-home-based">Home-Based</span>
+                        <?php endif; ?>
+                        <?php if ((int) $business['is_mom_entrepreneur'] === 1): ?>
+                            <span class="badge rounded-pill badge-mom">Mom Entrepreneur</span>
+                        <?php endif; ?>
+                        <?php if ((int) $business['is_supplier'] === 1): ?>
+                            <span class="badge rounded-pill badge-supplier">Women Supplier</span>
+                        <?php endif; ?>
+                    </div>
+
+                    <h1 class="h2 fw-bold mb-1"><?= e($business['business_name']) ?></h1>
+                    <p class="text-muted mb-3">
+                        Founded by <strong><?= e($business['owner_name']) ?></strong> &bull;
+                        <i class="bi bi-geo-alt"></i> <?= e($business['city']) ?>
+                    </p>
+
+                    <?php if (!empty($business['tagline'])): ?>
+                        <p class="lead fs-6 femora-text-primary fw-semibold mb-3">
+                            “<?= e($business['tagline']) ?>”
+                        </p>
+                    <?php endif; ?>
+
+                    <h2 class="h6 fw-bold text-uppercase text-muted mb-2">About the Business</h2>
+                    <p class="text-secondary mb-0" style="white-space: pre-line;">
+                        <?= e($business['description']) ?>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contact Details Card -->
+            <div class="col-lg-4">
+                <div class="card femora-card p-4 h-100">
+                    <h2 class="h5 fw-bold mb-3">
+                        <i class="bi bi-chat-dots femora-text-primary"></i> Contact Details
+                    </h2>
+
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-3">
+                            <div class="small text-muted">Location</div>
+                            <div class="fw-semibold">
+                                <?= e($business['address'] ?: $business['city']) ?>
+                            </div>
+                        </li>
+                        <?php if (!empty($business['contact_phone'])): ?>
+                            <li class="mb-3">
+                                <div class="small text-muted">Phone</div>
+                                <div class="fw-semibold">
+                                    <a href="tel:<?= e($business['contact_phone']) ?>" class="text-decoration-none">
+                                        <?= e($business['contact_phone']) ?>
+                                    </a>
+                                </div>
+                            </li>
+                        <?php endif; ?>
+                        <?php if (!empty($business['whatsapp'])): ?>
+                            <li class="mb-3">
+                                <div class="small text-muted">WhatsApp</div>
+                                <div class="fw-semibold text-success">
+                                    <i class="bi bi-whatsapp"></i> <?= e($business['whatsapp']) ?>
+                                </div>
+                            </li>
+                        <?php endif; ?>
+                        <?php if (!empty($business['contact_email'])): ?>
+                            <li class="mb-0">
+                                <div class="small text-muted">Email</div>
+                                <div class="fw-semibold">
+                                    <a href="mailto:<?= e($business['contact_email']) ?>" class="text-decoration-none">
+                                        <?= e($business['contact_email']) ?>
+                                    </a>
+                                </div>
+                            </li>
+                        <?php endif; ?>
+                    </ul>
+
+                    <?php if (!empty($business['whatsapp'])): ?>
+                        <?php $waDigits = preg_replace('/\D+/', '', $business['whatsapp']); ?>
+                        <a href="https://wa.me/<?= e($waDigits) ?>" target="_blank" rel="noopener noreferrer"
+                           class="btn btn-success w-100 mt-auto">
+                            <i class="bi bi-whatsapp"></i> Message on WhatsApp
+                        </a>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products & Services Section -->
+        <div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h4 fw-bold mb-0">Products &amp; Services</h2>
+                <span class="text-muted small"><?= count($products) ?> item(s)</span>
+            </div>
+
+            <?php if (empty($products)): ?>
+                <div class="card femora-card p-4 text-center text-muted">
+                    No products listed yet for this business.
+                </div>
+            <?php else: ?>
+                <div class="row g-4">
+                    <?php foreach ($products as $prod): ?>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card femora-card h-100 p-4">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                    <h3 class="h6 fw-bold mb-0"><?= e($prod['product_name']) ?></h3>
+                                    <span class="badge rounded-pill badge-femora-soft">
+                                        <?= e(format_price($prod['price'])) ?> / <?= e($prod['unit'] ?: 'unit') ?>
+                                    </span>
+                                </div>
+
+                                <?php if (!empty($prod['description'])): ?>
+                                    <p class="small text-muted mb-3"><?= e($prod['description']) ?></p>
+                                <?php endif; ?>
+
+                                <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center small">
+                                    <?php if ((int) $prod['stock_qty'] > 0): ?>
+                                        <span class="text-success fw-semibold">
+                                            <i class="bi bi-check-circle"></i> In Stock (<?= (int) $prod['stock_qty'] ?>)
+                                        </span>
+                                    <?php else: ?>
+                                        <span class="text-warning fw-semibold">Made to Order</span>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
+</section>
+
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>
