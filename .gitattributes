@@ -1,0 +1,2 @@
+# Keep shell scripts in Unix LF format so Linux/Codespaces can run them cleanly
+*.sh text eol=lf
