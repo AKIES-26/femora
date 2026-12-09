@@ -143,10 +143,14 @@ require_once __DIR__ . '/../includes/header.php';
                     <?php if (!empty($business['whatsapp'])): ?>
                         <?php $waDigits = preg_replace('/\D+/', '', $business['whatsapp']); ?>
                         <a href="https://wa.me/<?= e($waDigits) ?>" target="_blank" rel="noopener noreferrer"
-                           class="btn btn-success w-100 mt-auto">
+                           class="btn btn-success w-100 mt-auto mb-2">
                             <i class="bi bi-whatsapp"></i> Message on WhatsApp
                         </a>
                     <?php endif; ?>
+                    <a href="<?= e(base_url('pages/catalogue.php?id=' . (int) $business['id'])) ?>"
+                       class="btn btn-outline-femora w-100">
+                        <i class="bi bi-journal-richtext"></i> View Digital Catalogue
+                    </a>
                 </div>
             </div>
         </div>

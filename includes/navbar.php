@@ -23,23 +23,49 @@ $userName    = $_SESSION['user_name'] ?? '';
             <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
                 <li class="nav-item">
                     <a class="nav-link <?= $currentFile === 'index.php' ? 'active fw-semibold' : '' ?>"
-                       href="<?= e(base_url('index.php')) ?>">Home</a>
+                       href="<?= e(base_url('index.php')) ?>"><?= e(t('nav_home')) ?></a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= in_array($currentFile, ['directory.php', 'business.php'], true) ? 'active fw-semibold' : '' ?>"
-                       href="<?= e(base_url('pages/directory.php')) ?>">Directory</a>
+                    <a class="nav-link <?= in_array($currentFile, ['directory.php', 'business.php', 'catalogue.php'], true) ? 'active fw-semibold' : '' ?>"
+                       href="<?= e(base_url('pages/directory.php')) ?>"><?= e(t('nav_directory')) ?></a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle <?= in_array($currentFile, ['idea_suggester.php', 'challenge.php', 'info_hub.php'], true) ? 'active fw-semibold' : '' ?>"
+                       href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <?= e(t('nav_tools')) ?>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="<?= e(base_url('pages/idea_suggester.php')) ?>">Business Idea Suggester</a></li>
+                        <li><a class="dropdown-item" href="<?= e(base_url('pages/challenge.php')) ?>">30-Day Business Challenge</a></li>
+                        <li><a class="dropdown-item" href="<?= e(base_url('pages/catalogue.php')) ?>">Digital Catalogues</a></li>
+                        <li><a class="dropdown-item" href="<?= e(base_url('pages/info_hub.php')) ?>">Multi-Language Info (EN/HI)</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle <?= in_array($currentFile, ['collaborations.php', 'customer_requests.php'], true) ? 'active fw-semibold' : '' ?>"
+                       href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <?= e(t('nav_community')) ?>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="<?= e(base_url('pages/collaborations.php')) ?>">Collaboration Corner</a></li>
+                        <li><a class="dropdown-item" href="<?= e(base_url('pages/customer_requests.php')) ?>">Customer Request Board</a></li>
+                    </ul>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link <?= $currentFile === 'about.php' ? 'active fw-semibold' : '' ?>"
-                       href="<?= e(base_url('pages/about.php')) ?>">About</a>
+                       href="<?= e(base_url('pages/about.php')) ?>"><?= e(t('nav_about')) ?></a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link <?= $currentFile === 'contact.php' ? 'active fw-semibold' : '' ?>"
-                       href="<?= e(base_url('pages/contact.php')) ?>">Contact</a>
+                       href="<?= e(base_url('pages/contact.php')) ?>"><?= e(t('nav_contact')) ?></a>
                 </li>
             </ul>
 
             <div class="d-flex align-items-center gap-2">
+                <div class="btn-group btn-group-sm me-1" role="group" aria-label="Language">
+                    <a href="<?= e(lang_url('en')) ?>" class="btn <?= current_lang() === 'en' ? 'btn-femora' : 'btn-outline-secondary' ?>">EN</a>
+                    <a href="<?= e(lang_url('hi')) ?>" class="btn <?= current_lang() === 'hi' ? 'btn-femora' : 'btn-outline-secondary' ?>">हिं</a>
+                </div>
                 <?php if ($isLoggedIn): ?>
                     <span class="text-muted small d-none d-xl-inline">Hi, <?= e($userName) ?></span>
                     <?php if ($userRole === 'admin'): ?>
@@ -49,8 +75,8 @@ $userName    = $_SESSION['user_name'] ?? '';
                     <?php endif; ?>
                     <a class="btn btn-femora btn-sm" href="<?= e(base_url('pages/logout.php')) ?>">Logout</a>
                 <?php else: ?>
-                    <a class="btn btn-outline-femora btn-sm" href="<?= e(base_url('pages/login.php')) ?>">Login</a>
-                    <a class="btn btn-femora btn-sm" href="<?= e(base_url('pages/register.php')) ?>">Join FEMORA</a>
+                    <a class="btn btn-outline-femora btn-sm" href="<?= e(base_url('pages/login.php')) ?>"><?= e(t('nav_login')) ?></a>
+                    <a class="btn btn-femora btn-sm" href="<?= e(base_url('pages/register.php')) ?>"><?= e(t('nav_join')) ?></a>
                 <?php endif; ?>
             </div>
         </div>

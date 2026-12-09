@@ -10,6 +10,23 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+require_once __DIR__ . '/../config/lang.php';
+
+if (isset($_GET['lang'])) {
+    set_lang((string) $_GET['lang']);
+}
+
+/**
+ * Build current page URL with an updated ?lang= parameter, keeping existing query params.
+ */
+function lang_url(string $lang): string
+{
+    $params = $_GET;
+    $params['lang'] = $lang;
+    $path = strtok($_SERVER['REQUEST_URI'] ?? '', '?') ?: '';
+    return $path . '?' . http_build_query($params);
+}
+
 /**
  * Escape text before printing in HTML to prevent XSS (Cross-Site Scripting).
  */
