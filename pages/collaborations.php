@@ -8,10 +8,11 @@
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../config/auth.php';
 
+require_entrepreneur_only();
+
 $errors = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    require_login();
     if (!verify_csrf()) {
         $errors[] = 'Invalid form session.';
     } else {

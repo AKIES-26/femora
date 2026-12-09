@@ -63,7 +63,7 @@ $businesses = $pdo->query("
     ORDER BY FIELD(b.status, 'pending', 'approved', 'rejected'), b.created_at DESC
 ")->fetchAll();
 
-$users = $pdo->query('SELECT id, full_name, email, role, city, is_active, created_at FROM users ORDER BY created_at DESC')->fetchAll();
+$users = $pdo->query("SELECT id, full_name, email, role, city, is_active, created_at FROM users WHERE password_hash <> '!no-login!' ORDER BY created_at DESC")->fetchAll();
 $messages = $pdo->query('SELECT * FROM contact_messages ORDER BY created_at DESC LIMIT 10')->fetchAll();
 
 $pendingCount  = count(array_filter($businesses, fn($b) => $b['status'] === 'pending'));

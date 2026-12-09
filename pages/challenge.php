@@ -7,8 +7,9 @@
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../config/auth.php';
 
+require_entrepreneur_only();
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    require_login();
     if (verify_csrf()) {
         $taskId = (int) ($_POST['task_id'] ?? 0);
         $mode   = $_POST['mode'] ?? 'complete';

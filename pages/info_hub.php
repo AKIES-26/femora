@@ -17,7 +17,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
             <div class="btn-group" role="group" aria-label="Language switcher">
                 <?php global $FEMORA_LANGUAGES; foreach ($FEMORA_LANGUAGES as $code => $label): ?>
-                    <a href="<?= e(base_url('pages/info_hub.php?lang=' . $code)) ?>"
+                    <a href="<?= e(lang_url($code)) ?>"
                        class="btn btn-sm <?= current_lang() === $code ? 'btn-femora' : 'btn-outline-femora' ?>">
                         <?= e($label) ?>
                     </a>

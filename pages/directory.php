@@ -60,8 +60,8 @@ $businesses = $stmt->fetchAll();
 <section class="container my-4 my-md-5">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
         <div>
-            <h1 class="h2 fw-bold mb-1">Women Entrepreneurs Directory</h1>
-            <p class="text-muted mb-0">Explore verified businesses across India on FEMORA</p>
+            <h1 class="h2 fw-bold mb-1"><?= e(t('dir_title')) ?></h1>
+            <p class="femora-help-line mb-0"><?= e(t('dir_help')) ?></p>
         </div>
         <span class="badge rounded-pill badge-femora-soft fs-6 px-3 py-2 align-self-start">
             <?= count($businesses) ?> business(es) found

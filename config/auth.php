@@ -71,6 +71,19 @@ function require_role(array $allowedRoles): void
 }
 
 /**
+ * Restrict Growth Tools & Collaboration Corner strictly to logged-in entrepreneurs.
+ * Redirects visitors, customers, and other roles straight to Home with a friendly message.
+ */
+function require_entrepreneur_only(): void
+{
+    if (!is_logged_in() || current_user_role() !== 'entrepreneur') {
+        set_flash('warning', 'That tool is only for logged-in entrepreneurs. Please log in with an entrepreneur account to use it.');
+        header('Location: ' . base_url('index.php'));
+        exit;
+    }
+}
+
+/**
  * Generate or return a session CSRF token to protect POST forms.
  */
 function csrf_token(): string

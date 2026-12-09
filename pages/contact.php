@@ -59,11 +59,8 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="row g-4">
         <div class="col-lg-5">
             <div class="femora-hero p-4 h-100">
-                <h1 class="h3 fw-bold mb-3">Get in Touch with <span class="femora-text-primary">FEMORA</span></h1>
-                <p class="text-secondary mb-4">
-                    Have a question about listing your business, collaborating, or sharing feedback with Alishba &amp; Annie?
-                    Send us a message!
-                </p>
+                <h1 class="h3 fw-bold mb-2"><?= e(t('contact_title')) ?></h1>
+                <p class="femora-help-line mb-4"><?= e(t('contact_help')) ?></p>
 
                 <div class="d-flex align-items-start gap-3 mb-3">
                     <i class="bi bi-envelope-fill fs-5 femora-text-primary"></i>

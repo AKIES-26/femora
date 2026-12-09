@@ -9,7 +9,7 @@
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../config/auth.php';
 
-require_role(['entrepreneur', 'admin']);
+require_entrepreneur_only();
 
 $bizStmt = $pdo->prepare('SELECT * FROM businesses WHERE user_id = :uid LIMIT 1');
 $bizStmt->execute([':uid' => current_user_id()]);

@@ -91,8 +91,15 @@ require_once __DIR__ . '/../includes/header.php';
                         <button type="submit" class="btn btn-femora w-100">Publish Story</button>
                     </form>
                 <?php else: ?>
-                    <p class="small text-muted mb-3">Log in with an Entrepreneur account to publish your first business story.</p>
-                    <a href="<?= e(base_url('pages/login.php')) ?>" class="btn btn-femora w-100">Log In</a>
+                    <p class="mb-3">
+                        Sign up or log in with an entrepreneur account to share your story.
+                    </p>
+                    <?php if (!is_logged_in()): ?>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="<?= e(base_url('pages/register.php?role=entrepreneur')) ?>" class="btn btn-femora">Sign up</a>
+                            <a href="<?= e(base_url('pages/login.php')) ?>" class="btn btn-outline-femora">Login</a>
+                        </div>
+                    <?php endif; ?>
                 <?php endif; ?>
             </div>
         </div>

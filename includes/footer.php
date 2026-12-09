@@ -5,7 +5,7 @@
 ?>
 </main>
 
-<footer class="femora-footer mt-5 py-4 border-top">
+<footer class="femora-footer mt-5 py-4">
     <div class="container">
         <div class="row gy-3 align-items-center">
             <div class="col-md-5">
@@ -13,20 +13,21 @@
                     <span class="femora-logo-badge">F</span>
                     <span class="fw-bold fs-5 femora-brand-text">FEMORA</span>
                 </div>
-                <p class="text-muted small mb-0">
-                    Empowering women entrepreneurs, home-based creators, and mom-led businesses to grow and connect.
+                <p class="small mb-0 opacity-75">
+                    <?= e(t('footer_tagline')) ?>
                 </p>
             </div>
             <div class="col-md-4">
                 <div class="d-flex flex-wrap gap-3 small">
-                    <a class="footer-link" href="<?= e(base_url('index.php')) ?>">Home</a>
-                    <a class="footer-link" href="<?= e(base_url('pages/directory.php')) ?>">Directory</a>
-                    <a class="footer-link" href="<?= e(base_url('pages/about.php')) ?>">About</a>
-                    <a class="footer-link" href="<?= e(base_url('pages/contact.php')) ?>">Contact</a>
+                    <a class="footer-link" href="<?= e(base_url('index.php')) ?>"><?= e(t('nav_home')) ?></a>
+                    <a class="footer-link" href="<?= e(base_url('pages/idea_suggester.php')) ?>"><?= e(t('nav_idea')) ?></a>
+                    <a class="footer-link" href="<?= e(base_url('pages/directory.php')) ?>"><?= e(t('nav_businesses')) ?></a>
+                    <a class="footer-link" href="<?= e(base_url('pages/about.php')) ?>"><?= e(t('nav_about')) ?></a>
+                    <a class="footer-link" href="<?= e(base_url('pages/contact.php')) ?>"><?= e(t('nav_contact')) ?></a>
                 </div>
             </div>
             <div class="col-md-3 text-md-end">
-                <p class="text-muted small mb-0">
+                <p class="small mb-0 opacity-75">
                     &copy; <?= date('Y') ?> <strong>FEMORA</strong><br>
                     Built by Alishba &amp; Annie
                 </p>

@@ -23,8 +23,11 @@ function lang_url(string $lang): string
 {
     $params = $_GET;
     $params['lang'] = $lang;
-    $path = strtok($_SERVER['REQUEST_URI'] ?? '', '?') ?: '';
-    return $path . '?' . http_build_query($params);
+    $requestPath = strtok($_SERVER['REQUEST_URI'] ?? '', '?');
+    if ($requestPath === false || $requestPath === '') {
+        $requestPath = $_SERVER['PHP_SELF'] ?? '/';
+    }
+    return $requestPath . '?' . http_build_query($params);
 }
 
 /**

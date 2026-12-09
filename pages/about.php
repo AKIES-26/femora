@@ -8,11 +8,8 @@ require_once __DIR__ . '/../includes/header.php';
 
 <section class="container my-4 my-md-5">
     <div class="femora-hero p-4 p-md-5 mb-5">
-        <h1 class="display-6 fw-bold mb-3">About <span class="femora-text-primary">FEMORA</span></h1>
-        <p class="lead text-secondary mb-0">
-            FEMORA is a Women Entrepreneurship Platform built to help women, home-based creators,
-            and mom entrepreneurs showcase their businesses, learn practical skills, and grow together.
-        </p>
+        <h1 class="display-6 fw-bold mb-2"><?= e(t('about_title')) ?></h1>
+        <p class="femora-help-line mb-0"><?= e(t('about_help')) ?></p>
     </div>
 
     <div class="row g-4 mb-5">

@@ -1,135 +1,297 @@
 /* ==========================================================================
-   FEMORA - Custom Stylesheet (assets/css/style.css)
-   Palette: Deep Plum (#7c2d6b), Soft Rose (#fce7f3), Warm Cream (#fffbfd)
+   FEMORA - "Velvet Bouquet" Stylesheet (assets/css/style.css)
+   Change these CSS variables anytime to customize the whole website palette.
    ========================================================================== */
 
 :root {
-    --femora-primary: #7c2d6b;
-    --femora-primary-dark: #5e1f50;
-    --femora-accent: #d9468f;
-    --femora-soft-bg: #fdf2f8;
-    --femora-cream: #fffbfd;
-    --femora-text: #1f2937;
+    --velvet-plum: #5A2D52;      /* Main colour: navbar, headings, primary buttons, footer */
+    --soft-ivory: #F3EBE3;       /* Page background and cards */
+    --dusty-lilac: #8E6F8A;      /* Secondary buttons, borders, hover states, accents */
+    --velvet-dark: #2E1A2B;      /* Dark readable body text */
+    --velvet-white: #FFFFFF;     /* Text on Velvet Plum backgrounds */
+    --velvet-card-alt: #FBF7F3;  /* Subtle raised card tone for inputs/inner boxes */
 }
 
 body {
-    background-color: var(--femora-cream);
-    color: var(--femora-text);
+    background-color: var(--soft-ivory);
+    color: var(--velvet-dark);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.65;
 }
 
-/* Brand Logo & Navbar */
+h1, h2, h3, h4, h5, h6,
+.femora-heading {
+    color: var(--velvet-plum);
+}
+
+.femora-text-primary {
+    color: var(--velvet-plum) !important;
+}
+
+.femora-help-line {
+    color: var(--velvet-dark);
+    opacity: 0.85;
+    font-size: 1.05rem;
+}
+
+/* Navbar (Velvet Plum with crisp White text) */
+.femora-navbar {
+    background-color: var(--velvet-plum) !important;
+    border-bottom: 2px solid var(--dusty-lilac);
+}
+
+.femora-navbar .navbar-brand,
+.femora-navbar .nav-link,
+.femora-navbar .navbar-text {
+    color: var(--velvet-white) !important;
+}
+
+.femora-navbar .nav-link:hover,
+.femora-navbar .nav-link:focus,
+.femora-navbar .nav-link.active {
+    color: var(--soft-ivory) !important;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+.femora-navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.55);
+}
+
+.femora-navbar .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+.femora-navbar .dropdown-menu {
+    background-color: var(--soft-ivory);
+    border: 1.5px solid var(--dusty-lilac);
+}
+
+.femora-navbar .dropdown-item {
+    color: var(--velvet-dark);
+    padding: 0.55rem 1rem;
+}
+
+.femora-navbar .dropdown-item:hover,
+.femora-navbar .dropdown-item:focus {
+    background-color: var(--dusty-lilac);
+    color: var(--velvet-white);
+}
+
 .femora-logo-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 10px;
-    background: linear-gradient(135deg, var(--femora-primary), var(--femora-accent));
-    color: #ffffff;
+    background-color: var(--soft-ivory);
+    color: var(--velvet-plum);
     font-weight: 800;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
 }
 
 .femora-brand-text {
-    color: var(--femora-primary);
-    letter-spacing: 0.04em;
+    color: var(--velvet-white);
+    letter-spacing: 0.06em;
 }
 
-.navbar .nav-link.active {
-    color: var(--femora-primary) !important;
-}
-
-/* FEMORA Buttons */
+/* Buttons */
 .btn-femora {
-    background-color: var(--femora-primary);
-    border-color: var(--femora-primary);
-    color: #ffffff;
+    background-color: var(--velvet-plum);
+    border-color: var(--velvet-plum);
+    color: var(--velvet-white);
+    font-weight: 600;
 }
 
 .btn-femora:hover,
 .btn-femora:focus {
-    background-color: var(--femora-primary-dark);
-    border-color: var(--femora-primary-dark);
-    color: #ffffff;
+    background-color: var(--dusty-lilac);
+    border-color: var(--dusty-lilac);
+    color: var(--velvet-white);
 }
 
 .btn-outline-femora {
-    border-color: var(--femora-primary);
-    color: var(--femora-primary);
+    border: 1.5px solid var(--velvet-plum);
+    color: var(--velvet-plum);
     background-color: transparent;
+    font-weight: 600;
 }
 
 .btn-outline-femora:hover,
 .btn-outline-femora:focus {
-    background-color: var(--femora-primary);
-    border-color: var(--femora-primary);
-    color: #ffffff;
+    background-color: var(--dusty-lilac);
+    border-color: var(--dusty-lilac);
+    color: var(--velvet-white);
 }
 
-/* Hero Section */
-.femora-hero {
-    background: linear-gradient(135deg, #fdf2f8 0%, #f5e1f7 55%, #ede9fe 100%);
-    border-radius: 1.25rem;
-}
-
-.femora-text-primary {
-    color: var(--femora-primary);
-}
-
-/* Cards */
-.femora-card {
-    border: 1px solid #f3e8ff;
-    border-radius: 1rem;
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-    background-color: #ffffff;
-}
-
-.femora-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 0.65rem 1.5rem rgba(124, 45, 107, 0.1);
-}
-
-.badge-femora-soft {
-    background-color: var(--femora-soft-bg);
-    color: var(--femora-primary);
+.btn-lilac {
+    background-color: var(--dusty-lilac);
+    border-color: var(--dusty-lilac);
+    color: var(--velvet-white);
     font-weight: 600;
 }
 
-.badge-home-based {
-    background-color: #ecfdf5;
-    color: #065f46;
+.btn-lilac:hover,
+.btn-lilac:focus {
+    background-color: var(--velvet-plum);
+    border-color: var(--velvet-plum);
+    color: var(--velvet-white);
 }
 
-.badge-mom {
-    background-color: #fff7ed;
-    color: #9a3412;
+.btn-nav-ivory {
+    background-color: var(--soft-ivory);
+    border-color: var(--soft-ivory);
+    color: var(--velvet-plum);
+    font-weight: 600;
 }
 
-.badge-supplier {
-    background-color: #eff6ff;
-    color: #1e40af;
+.btn-nav-ivory:hover,
+.btn-nav-ivory:focus {
+    background-color: var(--dusty-lilac);
+    border-color: var(--dusty-lilac);
+    color: var(--velvet-white);
+}
+
+.btn-nav-outline {
+    border: 1.5px solid var(--soft-ivory);
+    color: var(--velvet-white);
+    background-color: transparent;
+    font-weight: 600;
+}
+
+.btn-nav-outline:hover,
+.btn-nav-outline:focus {
+    background-color: var(--dusty-lilac);
+    border-color: var(--dusty-lilac);
+    color: var(--velvet-white);
+}
+
+/* Hero & Action Tiles */
+.femora-hero {
+    background-color: var(--soft-ivory);
+    border: 2px solid var(--dusty-lilac);
+    border-radius: 1.25rem;
+}
+
+.femora-action-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: var(--soft-ivory);
+    border: 2px solid var(--dusty-lilac);
+    border-radius: 1.15rem;
+    padding: 1.5rem 1.25rem;
+    color: var(--velvet-dark);
+    text-decoration: none;
+    height: 100%;
+    transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.femora-action-tile i {
+    font-size: 2rem;
+    color: var(--velvet-plum);
+    margin-bottom: 0.65rem;
+}
+
+.femora-action-tile:hover,
+.femora-action-tile:focus {
+    background-color: var(--velvet-plum);
+    border-color: var(--velvet-plum);
+    color: var(--velvet-white);
+    transform: translateY(-3px);
+    box-shadow: 0 0.6rem 1.25rem rgba(90, 45, 82, 0.2);
+}
+
+.femora-action-tile:hover i,
+.femora-action-tile:focus i,
+.femora-action-tile:hover .tile-sub,
+.femora-action-tile:focus .tile-sub {
+    color: var(--velvet-white) !important;
+}
+
+/* Cards & Stats */
+.femora-card {
+    background-color: var(--soft-ivory);
+    border: 1.5px solid var(--dusty-lilac);
+    border-radius: 1rem;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.femora-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.55rem 1.35rem rgba(90, 45, 82, 0.14);
 }
 
 .stat-box {
-    background-color: #ffffff;
-    border: 1px solid #f3e8ff;
+    background-color: var(--soft-ivory);
+    border: 1.5px solid var(--dusty-lilac);
     border-radius: 1rem;
     padding: 1.25rem;
 }
 
-/* Footer */
-.femora-footer {
-    background-color: #ffffff;
+/* Form controls stay bright and crisp for easy reading */
+.form-control,
+.form-select {
+    background-color: var(--velvet-white);
+    color: var(--velvet-dark);
+    border: 1.5px solid var(--dusty-lilac);
 }
 
-.footer-link {
-    color: #4b5563;
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--velvet-plum);
+    box-shadow: 0 0 0 0.2rem rgba(90, 45, 82, 0.2);
+}
+
+/* Readable Badges */
+.badge-femora-soft {
+    background-color: var(--dusty-lilac);
+    color: var(--velvet-white);
+    font-weight: 600;
+}
+
+.badge-home-based {
+    background-color: #215E46;
+    color: var(--velvet-white);
+}
+
+.badge-mom {
+    background-color: #8A4319;
+    color: var(--velvet-white);
+}
+
+.badge-supplier {
+    background-color: #274C77;
+    color: var(--velvet-white);
+}
+
+/* Tables & Inner Surfaces */
+.table {
+    --bs-table-bg: var(--velvet-card-alt);
+    --bs-table-color: var(--velvet-dark);
+}
+
+.bg-light {
+    background-color: var(--velvet-card-alt) !important;
+}
+
+/* Footer (Velvet Plum with crisp White text) */
+.femora-footer {
+    background-color: var(--velvet-plum);
+    color: var(--velvet-white);
+    border-top: 3px solid var(--dusty-lilac);
+}
+
+.femora-footer .footer-link {
+    color: var(--soft-ivory);
     text-decoration: none;
 }
 
-.footer-link:hover {
-    color: var(--femora-primary);
+.femora-footer .footer-link:hover {
+    color: var(--velvet-white);
     text-decoration: underline;
 }

@@ -7,6 +7,10 @@
  */
 $pageTitle = 'Marketing Assistant';
 require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/../config/auth.php';
+
+require_entrepreneur_only();
+
 require_once __DIR__ . '/../includes/header.php';
 
 $selectedCategory = trim($_GET['category'] ?? '');

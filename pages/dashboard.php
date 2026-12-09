@@ -207,8 +207,8 @@ require_once __DIR__ . '/../includes/header.php';
 <section class="container my-4 my-md-5">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
         <div>
-            <h1 class="h2 fw-bold mb-1">Entrepreneur Dashboard</h1>
-            <p class="text-muted mb-0">Welcome, <?= e(current_user_name()) ?> — manage your FEMORA business and products</p>
+            <h1 class="h2 fw-bold mb-1">My Entrepreneur Dashboard</h1>
+            <p class="femora-help-line mb-0">Welcome, <?= e(current_user_name()) ?> — pick a tile below to manage your business and tools.</p>
         </div>
         <?php if ($business): ?>
             <div class="d-flex flex-wrap gap-2">
@@ -220,14 +220,51 @@ require_once __DIR__ . '/../includes/header.php';
                 <a href="<?= e(base_url('pages/catalogue.php?id=' . (int) $business['id'])) ?>" class="btn btn-outline-femora btn-sm">
                     <i class="bi bi-journal-richtext"></i> Digital Catalogue
                 </a>
-                <a href="<?= e(base_url('pages/business_manager.php')) ?>" class="btn btn-femora btn-sm">
-                    <i class="bi bi-kanban"></i> Business Manager
-                </a>
                 <span class="badge align-self-center fs-6 <?= $business['status'] === 'approved' ? 'bg-success' : ($business['status'] === 'rejected' ? 'bg-danger' : 'bg-warning text-dark') ?>">
                     Status: <?= e(ucfirst($business['status'])) ?>
                 </span>
             </div>
         <?php endif; ?>
+    </div>
+
+    <!-- 6 Big Dashboard Tiles -->
+    <div class="row g-3 mb-5">
+        <div class="col-6 col-md-4 col-lg-2">
+            <a href="#my-business" class="femora-action-tile">
+                <i class="bi bi-shop"></i>
+                <span class="fw-bold small">My Business</span>
+            </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <a href="#my-products" class="femora-action-tile">
+                <i class="bi bi-box-seam"></i>
+                <span class="fw-bold small">My Products</span>
+            </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <a href="<?= e(base_url('pages/business_manager.php')) ?>" class="femora-action-tile">
+                <i class="bi bi-kanban"></i>
+                <span class="fw-bold small">Enquiries &amp; Orders</span>
+            </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <a href="<?= e(base_url('pages/marketing_assistant.php')) ?>" class="femora-action-tile">
+                <i class="bi bi-megaphone-fill"></i>
+                <span class="fw-bold small">Marketing Help</span>
+            </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <a href="<?= e(base_url('pages/challenge.php')) ?>" class="femora-action-tile">
+                <i class="bi bi-trophy-fill"></i>
+                <span class="fw-bold small">30-Day Challenge</span>
+            </a>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <a href="<?= e(base_url('pages/collaborations.php')) ?>" class="femora-action-tile">
+                <i class="bi bi-people-fill"></i>
+                <span class="fw-bold small">Collaboration</span>
+            </a>
+        </div>
     </div>
 
     <?php if (!empty($errors)): ?>
@@ -242,7 +279,7 @@ require_once __DIR__ . '/../includes/header.php';
 
     <div class="row g-4">
         <!-- Left Column: Business Profile Form -->
-        <div class="col-lg-6">
+        <div class="col-lg-6" id="my-business">
             <div class="card femora-card p-4">
                 <h2 class="h5 fw-bold mb-3">
                     <?= $business ? 'Edit Business Profile' : 'Register Your Business Profile' ?>
@@ -352,7 +389,7 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
 
         <!-- Right Column: Products Management -->
-        <div class="col-lg-6">
+        <div class="col-lg-6" id="my-products">
             <?php if (!$business): ?>
                 <div class="card femora-card p-4 text-center">
                     <i class="bi bi-box-seam fs-1 text-muted mb-2"></i>
